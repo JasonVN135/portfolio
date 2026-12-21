@@ -79,6 +79,10 @@
     cursor: pointer;
 }
 
+.card.hide {
+    display: none;
+}
+
 .card:hover {
     background-color: var(--color-card);
 }
