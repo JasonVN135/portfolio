@@ -17,25 +17,26 @@ document.addEventListener("DOMContentLoaded", function() {
     
 })
 
+/**
+ * Allow sidebar to be visible for smaller screens
+ */
 function showSidebar() {
     sidebar.style.display = "flex";
 }
 
+/**
+ * Hide the sidebars to never be visible for larger screens
+ */
 function hideSidebar() {
     sidebar.style.display = "none";
 }
 
-function linkProjectClick() {
-    console.log("HERE");
-    console.log(cards);
-    cards.forEach(card => {
-        const projectName = card.dataset.project;
-        card.addEventListener("click", function() {
-            window.location.href = "projects/" + projectName + ".html";
-        })
-    })
-}
-
+/**
+ * Async function to retrieve the JSON data of all projects.
+ * 
+ * @param {String} filePath The filepath to project data.
+ * @returns An Array of Objects containing data of the projects. 
+ */
 async function retrieveJSONData(filePath) {
     try {
         const response = await fetch(filePath);
@@ -47,6 +48,11 @@ async function retrieveJSONData(filePath) {
     }
 }
 
+/**
+ * Main function to create Project Card Elements
+ * 
+ * @returns Early return if no data is present.
+ */
 async function createProjectCards() {
 
     if (projectCards == null) {
@@ -65,6 +71,12 @@ async function createProjectCards() {
     }
 }
 
+/**
+ * Create the project card based on the given data.
+ * 
+ * @param {Object} projectData Object element containing project data.
+ * @returns The Project Card Element
+ */
 function createCard(projectData) {
     const id = projectData["id"];
     const description = projectData["description"];
@@ -91,6 +103,12 @@ function createCard(projectData) {
 
 }
 
+/**
+ * Create the header of the project card.
+ * 
+ * @param {Object} projectData Object element containing project data.
+ * @returns The project card's header element.
+ */
 function _createHeaderContainer(projectData) {
     const name = projectData["name"];
     const tools = projectData["tools"];
@@ -116,10 +134,15 @@ function _createHeaderContainer(projectData) {
     containerElement.appendChild(tagsElement);
 
     return containerElement;
-    console.log(containerElement);
     
 }
 
+/**
+ * Create the individual Tool Tag for the project card.
+ * 
+ * @param {String} tagName The name of the tag.
+ * @returns The tag element.
+ */
 function _createTag(tagName) {
     const tagElement = document.createElement("div");
     tagElement.classList = `tag tag--${tagName}`;

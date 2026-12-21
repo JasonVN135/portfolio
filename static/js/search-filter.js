@@ -9,6 +9,9 @@ document.addEventListener("DOMContentLoaded", function() {
     
 })
 
+/**
+ * Apply the search bar filter to hide cards based on the user's inputs in the search bar.
+ */
 function onSearchChange() {
     const searchValue = searchBar.value.replaceAll(" ", "").toLowerCase();
 
